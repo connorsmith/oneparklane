@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, fullAddress } from '../consts';
+
+const { lat, lon } = SITE.coordinates;
+const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(fullAddress)}`;
+const osmDirectionsUrl = `https://www.openstreetmap.org/directions?to=${lat},${lon}#map=17/${lat}/${lon}`;
+---
+
+<BaseLayout
+  title="Visitor Guide"
+  description="Visiting One Park Lane at 170 West 1st Street, North Vancouver? Directions, transit via Lonsdale Quay and SeaBus, parking, enterphone and delivery tips."
+  lastReviewed="2026-12-02"
+  sourcePath="src/pages/visitors.astro"
+>
+  <h1>Visitor guide</h1>
+  <p class="lead">Coming to visit someone at One Park Lane? Here's how to get here and get in.</p>
+
+  <dl class="facts">
+    <dt>Address</dt>
+    <dd>{fullAddress}</dd>
+    <dt>Where</dt>
+    <dd>West 1st Street between Chesterfield Avenue and Lonsdale Avenue, a short walk east of Lonsdale Quay</dd>
+    <dt>Directions</dt>
+    <dd>
+      <a href={directionsUrl}>Google Maps</a> · <a href={osmDirectionsUrl}>OpenStreetMap</a>
+    </dd>
+  </dl>
+
+  <section aria-labelledby="transit-heading">
+    <h2 id="transit-heading">By transit</h2>
+    <ul>
+      <li>
+        <strong>SeaBus:</strong> take the SeaBus from Waterfront Station in downtown Vancouver to{' '}
+        <strong>Lonsdale Quay</strong>. The crossing takes about 12 minutes, and from the Quay it's a short walk east to the
+        building.
+      </li>
+      <li>
+        <strong>Bus:</strong> many North Shore bus routes stop at the Lonsdale Quay bus exchange.
+      </li>
+      <li>Plan your trip with <a href="https://www.translink.ca/trip-planner">TransLink's trip planner</a>.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="driving-heading">
+    <h2 id="driving-heading">By car &amp; parking</h2>
+    <ul>
+      <li>
+        <strong>Visitor parking:</strong> the building has visitor parking. Ask your host how to get in and where to park.
+        <span class="todo">TODO: verify the access details and any time limits</span>.
+      </li>
+      <li>
+        <strong>Street parking:</strong> Lower Lonsdale has a mix of metered, time-limited and permit-only street parking. Always
+        check the posted signs. See the <a href="https://www.cnv.org/parking">City of North Vancouver parking information</a>.
+      </li>
+      <li>Please don't park in residents' assigned stalls, loading zones or fire lanes.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="enter-heading">
+    <h2 id="enter-heading">Getting in: the enterphone</h2>
+    <p>A concierge is on duty in the lobby {SITE.conciergeHours}, and can help visitors.</p>
+    <ol>
+      <li>At the main entrance, use the enterphone/buzzer panel to look up the resident you're visiting.</li>
+      <li>Call them using the code your host gives you. Ask your host for it ahead of time.</li>
+      <li>Your host will let you in remotely.</li>
+    </ol>
+    <div class="note">
+      <p>
+        For security, this site never publishes buzz codes, door codes or resident names. Please don't follow ("tailgate")
+        other people through secure doors. Ask your host to meet you instead.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="deliveries-heading">
+    <h2 id="deliveries-heading">Deliveries, rideshare &amp; movers</h2>
+    <ul>
+      <li>
+        <strong>Couriers and food delivery:</strong> buzz the resident from the main entrance. During concierge hours
+        ({SITE.conciergeHours}), the concierge may be able to help. Residents, please include your buzz code and phone number in delivery instructions.
+      </li>
+      <li>
+        <strong>Rideshare and taxi pick-up/drop-off:</strong> use the address above and wait at the main entrance.
+      </li>
+      <li>
+        <strong>Movers and large deliveries:</strong> the resident must book the elevator in advance through the property manager.
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="access-heading">
+    <h2 id="access-heading">Accessibility</h2>
+    <p>
+      <span class="todo">TODO: verify step-free entrance location, elevator access and accessible visitor parking</span>.
+      If you need help with access, contact the resident you are visiting.
+    </p>
+  </section>
+
+  <section aria-labelledby="respect-heading">
+    <h2 id="respect-heading">Being a good guest</h2>
+    <ul>
+      <li>Please keep noise down in hallways and common areas, especially late at night.</li>
+      <li>Residents are responsible for their guests following the building's bylaws and rules.</li>
+      <li>In an emergency, call <strong>911</strong>.</li>
+    </ul>
+  </section>
+</BaseLayout>

@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, fullAddress } from '../consts';
+
+const { lat, lon } = SITE.coordinates;
+const d = 0.004;
+const bbox = [lon - d * 1.6, lat - d, lon + d * 1.6, lat + d].join(',');
+const mapEmbed = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lon}`;
+const mapLink = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=18/${lat}/${lon}`;
+---
+
+<BaseLayout
+  title="The Building"
+  description="About One Park Lane (Strata Plan BCS1128) at 170 West 1st Street in Lower Lonsdale, North Vancouver: location, building facts and amenities."
+  lastReviewed="2026-12-02"
+  sourcePath="src/pages/about.astro"
+>
+  <h1>About One Park Lane</h1>
+  <p class="lead">
+    One Park Lane is a residential complex at {fullAddress}, completed in 2005. It has a 13-storey concrete tower and two
+    separate townhouse buildings, all built over an underground parking garage. It's in Lower Lonsdale on
+    West 1st Street between Chesterfield Avenue and Lonsdale Avenue, steps from The Shipyards, Lonsdale Quay and
+    Waterfront Park.
+  </p>
+
+  <div class="two-col">
+    <section aria-labelledby="facts-heading">
+      <h2 id="facts-heading">Building facts</h2>
+      <dl class="facts">
+        <dt>Address</dt>
+        <dd>{fullAddress}</dd>
+        <dt>Neighbourhood</dt>
+        <dd>{SITE.address.neighbourhood}, City of North Vancouver</dd>
+        <dt>Strata plan</dt>
+        <dd>{SITE.strataPlan}</dd>
+        <dt>Type</dt>
+        <dd>Residential strata (condominium)</dd>
+        <dt>Completed</dt>
+        <dd>2005</dd>
+        <dt>Buildings</dt>
+        <dd>A 13-storey tower and two townhouse buildings</dd>
+        <dt>Residential units</dt>
+        <dd>125 in total: 112 tower suites, 5 townhouses attached to the tower, and 8 townhouses in the two separate buildings</dd>
+        <dt>Construction</dt>
+        <dd>Concrete, with a rainscreen exterior</dd>
+        <dt>Developer</dt>
+        <dd>Millennium Development Corporation</dd>
+        <dt>Recognition</dt>
+        <dd>2005 Georgie Award winner</dd>
+        <dt>Property manager</dt>
+        <dd><a href={SITE.propertyManager.url}>{SITE.propertyManager.name}</a></dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="map-heading">
+      <h2 id="map-heading">Location</h2>
+      <iframe
+        class="map"
+        title={`Map showing One Park Lane at ${fullAddress}`}
+        src={mapEmbed}
+        loading="lazy"
+        referrerpolicy="no-referrer"></iframe>
+      <p><a href={mapLink}>View larger map on OpenStreetMap</a></p>
+    </section>
+  </div>
+
+  <section aria-labelledby="amenities-heading">
+    <h2 id="amenities-heading">Amenities</h2>
+    <p>Shared facilities for residents include:</p>
+    <ul>
+      <li><strong>Concierge</strong> in the lobby, {SITE.conciergeHours}</li>
+      <li><strong>Main floor:</strong> exercise centre, movie theatre and amenity room (lounge/party room)</li>
+      <li>Meeting rooms</li>
+      <li>Mail room with a Canada Post parcel locker on the ground floor</li>
+      <li>Secure underground parking, storage lockers and a bicycle room</li>
+      <li>Visitor parking</li>
+    </ul>
+    <p>
+      Rules for booking and using amenities are set by the strata corporation. Check the building rules or ask the property
+      manager.
+    </p>
+  </section>
+
+  <section aria-labelledby="suites-heading">
+    <h2 id="suites-heading">The suites</h2>
+    <p>
+      Suites typically have 9-foot ceilings, floor-to-ceiling windows, gas fireplaces, open kitchens, in-suite laundry and
+      balconies. Depending on the suite, views take in Burrard Inlet, downtown Vancouver and the North Shore Mountains. Each
+      suite comes with underground parking and a storage locker. The landscaped fourth-floor terrace gardens are private,
+      and belong to the suites they're attached to.
+    </p>
+  </section>
+
+  <section aria-labelledby="nearby-heading">
+    <h2 id="nearby-heading">Nearby</h2>
+    <ul>
+      <li><strong>Waterfront Park</strong>: a few minutes' walk west, on the North Shore Spirit Trail.</li>
+      <li>
+        <strong>Lonsdale Quay</strong>: public market, plus the SeaBus terminal (about a 12-minute crossing to downtown
+        Vancouver) and bus exchange, a short walk away.
+      </li>
+      <li><strong>The Shipyards</strong>: waterfront plaza with restaurants, a skate plaza and seasonal events.</li>
+      <li>
+        <strong>Lower Lonsdale ("LoLo")</strong>: groceries, pharmacies, cafés, restaurants and a movie theatre along
+        Esplanade and Lonsdale, within a block or two.
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="official-heading">
+    <h2 id="official-heading">Official information</h2>
+    <p>
+      The building is governed by <em>The Owners, Strata Plan {SITE.strataPlan}</em> under the BC{' '}
+      <a href="https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/43_2000"><em>Strata Property Act</em></a>.
+      The strata corporation, its elected council and its property manager ({SITE.propertyManager.name}) are the official sources for bylaws, rules,
+      fees and building decisions.
+    </p>
+  </section>
+</BaseLayout>

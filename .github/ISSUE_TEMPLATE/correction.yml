@@ -1,0 +1,33 @@
+name: Correction
+description: Something on the site is wrong, unclear or out of date
+labels: [correction]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the site accurate! **This is a public issue.** Please do not include names, unit numbers, phone numbers, door/buzz codes or other personal or security information.
+  - type: input
+    id: page
+    attributes:
+      label: Page URL
+      placeholder: https://oneparklane.org/visitors/
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What should it say instead?
+      description: Include a source (e.g. a bylaw number, an official notice or a website) if you can.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I haven't included any personal or security-sensitive information.
+          required: true

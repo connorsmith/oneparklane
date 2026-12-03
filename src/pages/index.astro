@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+---
+
+<BaseLayout>
+  <section class="hero">
+    <img
+      class="hero-image"
+      src="/one-park-lane-illustration.svg"
+      width="1200"
+      height="560"
+      alt="Illustration of One Park Lane: the brick tower with its arched roofline and beige-pillared main entrance, the low wing on the left with its fourth-floor terrace gardens, and two brick townhouse buildings on the right."
+      fetchpriority="high"
+    />
+    <h1>Welcome to One Park Lane</h1>
+    <p class="lead">
+      {SITE.tagline}. One Park Lane is a residential complex of 125 homes, made up of a 13-storey tower and two townhouse
+      buildings, at {SITE.address.street} in North Vancouver's {SITE.address.neighbourhood} neighbourhood, steps from the
+      waterfront.
+    </p>
+  </section>
+
+  <div class="card-grid">
+    <a class="card" href="/about/">
+      <h2>The building</h2>
+      <p>About One Park Lane: location, amenities and building facts.</p>
+    </a>
+    <a class="card" href="/visitors/">
+      <h2>Visiting?</h2>
+      <p>Directions, transit, parking, using the enterphone, and where deliveries go.</p>
+    </a>
+  </div>
+
+  <div class="note">
+    <p>
+      <strong>This is an unofficial, volunteer-run site.</strong> It isn't run by the strata corporation, council or property
+      manager, and it isn't an official notice channel. In an emergency, call <strong>911</strong>. For building
+      emergencies, call the property manager's 24/7 line.
+    </p>
+    <p><a href="/about-this-site/">Learn more about this site and how to contribute →</a></p>
+  </div>
+</BaseLayout>

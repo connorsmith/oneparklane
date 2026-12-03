@@ -1,0 +1,112 @@
+---
+import '../styles/global.css';
+import { SITE, NAV, editUrl, newIssueUrl } from '../consts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** ISO date (YYYY-MM-DD) the page content was last checked for accuracy. */
+  lastReviewed?: string;
+  /** Repo-relative path of the file holding this page's content, used for the "Suggest an edit" link. */
+  sourcePath?: string;
+}
+
+const { title, description = SITE.description, lastReviewed, sourcePath } = Astro.props;
+const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: ${SITE.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
+const reviewedLabel = lastReviewed
+  ? new Date(`${lastReviewed}T12:00:00`).toLocaleDateString('en-CA', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    })
+  : undefined;
+---
+
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#1f4d3a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_CA" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="" width="32" height="32" />
+          <span>{SITE.name}</span>
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {
+              NAV.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={currentPath === item.href ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="container">
+      <slot />
+
+      {
+        (reviewedLabel || sourcePath) && (
+          <aside class="page-meta" aria-label="Page information">
+            {reviewedLabel && (
+              <p>
+                Last reviewed: <time datetime={lastReviewed}>{reviewedLabel}</time>
+              </p>
+            )}
+            <p>
+              Something wrong or out of date?{' '}
+              {sourcePath && (
+                <>
+                  <a href={editUrl(sourcePath)}>Suggest an edit</a> or{' '}
+                </>
+              )}
+              <a href={newIssueUrl('correction.yml', title ? `Correction: ${title}` : '')}>report a correction</a>.
+            </p>
+          </aside>
+        )
+      }
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p class="disclaimer">
+          <strong>Unofficial website.</strong> This site is a volunteer community project. It is <em>not</em> affiliated
+          with, endorsed by, or speaking for The Owners, Strata Plan {SITE.strataPlan}, its strata council, or its property
+          manager. For anything official, such as bylaws, fees, approvals, repairs or complaints, contact the property
+          manager directly. Information here may be incomplete or out of date.
+        </p>
+        <p>
+          <a href="/about-this-site/">About this site</a>{' · '}
+          <a href={SITE.repo}>Source on GitHub</a>{' · '}
+          <a href={newIssueUrl()}>Report a problem</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
